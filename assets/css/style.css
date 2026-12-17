@@ -176,39 +176,6 @@ h3 { font-size: 18px; }
 }
 .header-phone:hover { background: var(--red); border-color: var(--red); color: var(--white); }
 
-.hamburger {
-  display: none;
-  background: none; border: none; cursor: pointer;
-  padding: 8px;
-}
-.hamburger span {
-  display: block; width: 24px; height: 2px;
-  background: var(--white); margin: 5px 0;
-  transition: transform .25s ease, opacity .25s ease;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.mobile-nav {
-  display: none;
-  position: absolute; top: var(--header-h); left: 0; right: 0;
-  background: var(--black);
-  border-bottom: 2px solid var(--red);
-  padding: 12px 24px 20px;
-}
-.mobile-nav.open { display: block; }
-.mobile-nav a {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 16px; letter-spacing: 1px; text-transform: uppercase;
-  color: #ddd; text-decoration: none;
-  padding: 12px 0;
-  border-bottom: 1px solid #2a2a2a;
-}
-.mobile-nav a.active { color: var(--red); }
-.mobile-nav a:last-child { border-bottom: none; }
-
 body { padding-top: var(--header-h); }
 
 /* ---------- Hero ---------- */
@@ -504,7 +471,7 @@ body { padding-top: var(--header-h); }
 @media (max-width: 768px) {
   :root { --header-h: 64px; }
   .main-nav, .header-phone { display: none; }
-  .hamburger { display: block; margin-left: auto; }
+  .header-inner { justify-content: center; padding: 0 16px; }
   .logo-name small { display: none; }
   .section { padding: 48px 20px; }
   .section.tight { padding: 40px 20px; }

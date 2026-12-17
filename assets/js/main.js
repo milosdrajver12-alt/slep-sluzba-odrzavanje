@@ -16,23 +16,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Mobilna navigacija ---------- */
-  var burger = document.querySelector('.hamburger');
-  var mobileNav = document.querySelector('.mobile-nav');
-  if (burger && mobileNav) {
-    burger.addEventListener('click', function () {
-      var open = mobileNav.classList.toggle('open');
-      burger.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    mobileNav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        mobileNav.classList.remove('open');
-        burger.classList.remove('open');
-      });
-    });
-  }
-
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
