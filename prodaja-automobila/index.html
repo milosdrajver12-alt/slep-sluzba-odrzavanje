@@ -1,146 +1,65 @@
-<!DOCTYPE html>
-<html lang="sr">
+<!doctype html>
+<html lang="sr-Latn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prodaja automobila — BOJIĆ ŠLEP SLUŽBA</title>
-<meta name="description" content="Aktuelna ponuda automobila na prodaju — pregledajte vozila i kontaktirajte nas. Proverite ponovo ako trenutno nema vozila na stanju.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<title>Prodaja vozila | Bojić Šlep Služba</title>
+<meta name="description" content="Pogledajte aktuelnu ponudu automobila, fotografije i specifikacije vozila u prodaji.">
+<meta property="og:title" content="Prodaja vozila | Bojić Šlep Služba">
+<meta property="og:description" content="Pogledajte aktuelnu ponudu automobila, fotografije i specifikacije vozila u prodaji.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="BOJIĆ ŠLEP SLUŽBA">
-<meta property="og:title" content="Prodaja automobila — BOJIĆ ŠLEP SLUŽBA">
-<meta property="og:description" content="Aktuelna ponuda automobila na prodaju — pregledajte vozila i kontaktirajte nas.">
 <meta property="og:locale" content="sr_RS">
-<link rel="icon" type="image/png" href="../images/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=3">
+<meta property="og:site_name" content="Bojić Šlep Služba">
+
+<link rel="icon" href="../images/logo.png">
+<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<script defer src="../assets/js/main.js?v=4"></script>
+<script defer src="../assets/js/vozila.js"></script>
+<script defer src="../assets/js/catalog.js?v=4"></script>
 </head>
-<body data-page="prodaja">
-
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="/">
-      <img class="logo-img" src="../images/logo.png" alt="Bojić Šlep Služba" width="46" height="46">
-      <span class="logo-name">BOJIĆ ŠLEP SLUŽBA<small>24/7 • auto usluge</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Glavna navigacija">
-      <a href="/">Početna</a>
-      <a href="/slepsluzba">Šlep služba</a>
-      <a href="/otkup-vozila">Otkup vozila</a>
-      <a href="/uvoz-automobila">Uvoz automobila</a>
-      <a href="/prodaja-automobila" class="active">Prodaja automobila</a>
-      <a href="/kontakt">Kontakt</a>
-    </nav>
-    <a class="header-phone" href="tel:+381621177829">062-11-77-829</a>
-  </div>
+<body class="prodaja-automobila">
+<a class="skip" href="#sadrzaj">Pređite na sadržaj</a>
+<header>
+ <a class="logo" href="/" aria-label="Bojić šlep služba – početna"><img src="../images/logo.png" alt="" width="54" height="54"><span>BOJIĆ<small>Šlep služba</small></span></a>
+ <nav aria-label="Glavne stranice"><a href="/">Početna</a>
+<a href="/slepsluzba">Šlep služba</a>
+<a href="/otkup-vozila">Otkup vozila</a>
+<a href="/uvoz-automobila">Uvoz vozila</a>
+<a href="/prodaja-automobila" aria-current="page">Prodaja vozila</a>
+<a href="/kontakt">Kontakt</a></nav>
+ <a href="tel:+381621177829" class="tel"><svg class="icon phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c.7 9 8 16.2 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5z"/></svg>062 11 77 829</a>
+ <a class="mobileContact" href="/kontakt">Kontakt<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </header>
-
-<main>
-  <!-- NASLOV -->
-  <section class="section tight" style="padding-bottom:8px;">
-    <div class="container">
-      <div class="section-label">Prodaja automobila</div>
-      <h1>Automobili na prodaju</h1>
-      <p class="lead">Pregledajte aktuelnu ponudu vozila i kontaktirajte nas za više informacija. Ako trenutno nemamo vozila na stanju, proverite stranicu ponovo ili nas kontaktirajte.</p>
-    </div>
-  </section>
-
-  <!-- KATALOG -->
-  <section class="section tight" id="catalog-view">
-    <div class="container">
-      <div class="filters reveal">
-        <div class="filter-box"><select aria-label="Marka">
-          <option value="">Marka — sve</option>
-          <option>Škoda</option><option>Volkswagen</option><option>Audi</option>
-          <option>BMW</option><option>Mercedes-Benz</option><option>Toyota</option>
-          <option>Ford</option><option>Opel</option><option>Renault</option>
-        </select></div>
-        <div class="filter-box"><select aria-label="Cena">
-          <option value="">Cena — sve</option>
-          <option value="0-5000">do 5.000 €</option>
-          <option value="5000-10000">5.000 – 10.000 €</option>
-          <option value="10000-20000">10.000 – 20.000 €</option>
-          <option value="20000-99999">preko 20.000 €</option>
-        </select></div>
-        <div class="filter-box"><select aria-label="Godište">
-          <option value="">Godište — sve</option>
-          <option value="2020-2030">2020 i noviji</option>
-          <option value="2015-2019">2015 – 2019</option>
-          <option value="2010-2014">2010 – 2014</option>
-          <option value="0-2009">do 2009</option>
-        </select></div>
-        <div class="filter-box"><select aria-label="Gorivo">
-          <option value="">Gorivo — sve</option>
-          <option>Diesel</option><option>Benzin</option><option>Hibrid</option>
-          <option>Električni</option><option>Gas</option>
-        </select></div>
-        <div class="filter-box"><select aria-label="Menjač">
-          <option value="">Menjač — sve</option>
-          <option>Manuelni</option><option>Automatski</option>
-        </select></div>
-      </div>
-      <div class="car-grid" id="car-grid"></div>
-      <p class="catalog-note">* Trenutno nemamo vozila na prodaju — nova ponuda se objavljuje redovno. Pratite nas ili nas kontaktirajte.</p>
-    </div>
-  </section>
-
-  <!-- DETALJ VOZILA -->
-  <section class="car-detail" id="car-detail">
-    <div class="container section">
-      <button class="back-link" onclick="showCarList()">&larr; Nazad na katalog</button>
-      <div class="detail-layout">
-        <div>
-          <div class="gallery-main" id="detail-main-img">FOTOGRAFIJA VOZILA</div>
-          <div class="thumbs" id="detail-thumbs"></div>
-        </div>
-        <div>
-          <div class="section-label">Detalji vozila</div>
-          <h2 id="detail-title" style="font-size:28px;"></h2>
-          <table class="spec-table" id="detail-specs"></table>
-          <div class="price-box">
-            <div class="price-label">Cena vozila</div>
-            <div class="price-value" id="detail-price"></div>
-          </div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="/kontakt" class="btn red">Kontaktirajte nas</a>
-            <a href="tel:+381621177829" class="btn ghost">062-11-77-829</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<main id="sadrzaj" tabindex="-1">
+<div class="market">
+<section id="empty"><div class="eyebrow">Ponuda automobila</div><h1>Prodaja vozila</h1>
+<div class="stock"><div><svg class="icon car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6m-18 0h18l1 3v6h-3v-2H5v2H2v-6ZM6 13h2m8 0h2"/></svg><h2>Trenutno nema vozila u ponudi</h2><p>Tražite određeni model? Javite nam šta vas zanima.</p><a class="btn " href="/kontakt?tema=Prodaja+vozila#poruka">Pošaljite upit<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div><img class="" width="1100" height="825" alt="Automobili u transportu na prikolici" src="../images/img-06.webp" srcset="../images/img-06-320.webp 320w, ../images/img-06-640.webp 640w, ../images/img-06.webp 1100w" sizes="(max-width: 800px) 100vw, 55vw"></div></section>
+<section id="inventory" hidden><div class="marketHead"><h1>Prodaja vozila</h1>
+<div class="tools"><button class="btn outline" id="filters" aria-haspopup="dialog"><svg class="icon filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> Filteri</button><select aria-label="Sortiranje" id="sort"><option value="">Sortiranje</option><option value="low">Najniža cena</option><option value="high">Najviša cena</option><option value="new">Novija vozila</option><option value="old">Starija vozila</option></select></div></div>
+<div id="chips"></div><p id="count" role="status"></p><div id="list"></div></section>
+<section id="detail" hidden></section>
+<dialog id="filterSheet" aria-labelledby="filterTitle"><div class="sheetHead"><h2 id="filterTitle">Filteri</h2><button class="close" type="button" aria-label="Zatvori"><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><form method="dialog"><div id="choices" class="fields"></div><div class="actions"><button class="back" type="reset">Poništi filtere</button><button class="btn" type="submit">Prikaži vozila</button></div></form></dialog></div>
 </main>
-
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <h4>BOJIĆ ŠLEP SLUŽBA</h4>
-      <p>Šlep služba i prevoz automobila i radnih mašina, otkup vozila, uvoz i prodaja automobila.</p>
-      <a href="https://www.instagram.com/slep_sluzba_bojic_24_7/" data-deeplink="instagram://user?username=slep_sluzba_bojic_24_7" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/61584445839945" data-deeplink="fb://profile/61584445839945" target="_blank" rel="noopener">Facebook</a>
-    </div>
-    <div>
-      <h4>Kontakt</h4>
-      <a href="tel:+381621177829">062-11-77-829</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Vladimira+Rolovica+2A,+Zrenjanin,+Srbija" target="_blank" rel="noopener">Vladimira Rolovica 2A, Zrenjanin</a>
-      <p style="margin-top:10px;">Radno vreme: non-stop (24/7)</p>
-    </div>
-    <div>
-      <h4>Usluge</h4>
-      <a href="/slepsluzba">Šlep služba</a>
-      <a href="/otkup-vozila">Otkup vozila</a>
-      <a href="/uvoz-automobila">Uvoz automobila</a>
-      <a href="/prodaja-automobila">Prodaja automobila</a>
-      <a href="/kontakt">Kontakt</a>
-      <a href="/politika-privatnosti">Politika privatnosti</a>
-    </div>
-  </div>
-  <div class="footer-bottom">© BOJIĆ ŠLEP SLUŽBA — Sva prava zadržana</div>
+<div class="switchArea"><button type="button" class="switch" aria-label="Stranice, Prodaja vozila" aria-haspopup="dialog" aria-controls="pages" hidden><svg class="icon grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Prodaja vozila<svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div>
+<footer>
+ <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Vladimira+Rolovica+2A,+Zrenjanin,+Srbija" target="_blank" rel="noopener"><svg class="icon pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Vladimira Rolovića 2A, Zrenjanin</a>
+ <span class="hours"><svg class="icon clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2"/></svg>Dostupni 24/7</span>
+ <a href="/politika-privatnosti" class="privacy">Politika privatnosti</a>
+ <div class="socials"><a href="https://www.instagram.com/slep_sluzba_bojic_24_7/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M17.6 6.5h.1"/></svg></a><a href="https://www.facebook.com/61584445839945" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22V13h3l.6-3.5H14V7c0-1 .5-1.7 1.8-1.7H18V2.2C17 2 16 2 15 2c-3 0-5 1.8-5 5v2.5H7V13h3v9Z"/></svg></a></div>
 </footer>
 
-<script src="../assets/js/main.js?v=3"></script>
-<script src="../assets/js/catalog.js?v=3"></script>
+<dialog id="pages" aria-labelledby="pagetitle"><div class="sheetHead"><h2 id="pagetitle">Stranice</h2><button class="close" type="button" aria-label="Zatvori"><svg class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><nav aria-label="Mobilna navigacija"><a href="/"><svg class="icon home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg>Početna<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="/slepsluzba"><svg class="icon truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 17h2m4 0h9m4 0h3l-1-7-5-1-2-4H3M1 13h14V5M7 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0m13 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>Šlep služba<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="/otkup-vozila"><svg class="icon key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h4v-3h3v-2l3-3zM16 7h.2"/></svg>Otkup vozila<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="/uvoz-automobila"><svg class="icon globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Uvoz vozila<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="/prodaja-automobila" aria-current="page"><svg class="icon car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6m-18 0h18l1 3v6h-3v-2H5v2H2v-6ZM6 13h2m8 0h2"/></svg>Prodaja vozila<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="/kontakt"><svg class="icon phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c.7 9 8 16.2 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5z"/></svg>Kontakt<svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav></dialog>
+<noscript><nav class="fallback"><a href="/">Početna</a>
+<a href="/slepsluzba">Šlep služba</a>
+<a href="/otkup-vozila">Otkup vozila</a>
+<a href="/uvoz-automobila">Uvoz vozila</a>
+<a href="/prodaja-automobila" aria-current="page">Prodaja vozila</a>
+<a href="/kontakt">Kontakt</a></nav></noscript>
 </body>
 </html>
