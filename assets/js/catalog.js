@@ -110,6 +110,7 @@
   }
   if (!cars.length && requested === null) return;
   $('#empty').hidden = true;
+  document.querySelector('.market').classList.add('populated');
 
   for (const [key,label] of Object.entries(groups)) {
     const row = make('label',label), select = make('select');
@@ -161,13 +162,26 @@
     matches.forEach(c=>{
       const card = make('article'), body = link(address(c.id)), head = make('div');
       head.append(make('h2',name(c)),make('strong',price(c)));
+      const facts = make('ul',null,'facts');
+      for (const value of [c.godiste,c.km!=null?number(c.km)+' km':'',c.gorivo,c.menjac]) {
+        if (value) facts.append(make('li',value));
+      }
       const more = make('span','Detalji vozila','more');
       more.append(arrow());
-      body.append(head,make('p',[c.godiste,c.km!=null?number(c.km)+' km':'',c.gorivo,c.menjac].filter(Boolean).join(' · ')),more);
+      body.append(head,facts,more);
       body.onclick = remember;
       card.append(gallery(c),body);
       list.append(card);
     });
+    if (!matches.length && chips.childElementCount) {
+      const clear = make('button','Poništi sve filtere','btn outline');
+      clear.onclick = () => {
+        form.reset();
+        render();
+        $('#filters').focus();
+      };
+      list.append(clear);
+    }
     if (location.search || chips.children.length || sort.value) history.replaceState(null,'',address());
   }
   const submit = form.querySelector('[type=submit]');

@@ -47,3 +47,15 @@ Poslovne fotografije img-XX.webp koriste varijante -320.webp i -640.webp. Kada m
 
 Obrasci pripremaju tekst poruke. Posetilac je šalje u WhatsApp-u i tamo može ručno priložiti fotografije. Sajt nema serversku bazu upita. Za promenu broja proverite sve HTML datoteke i assets/js/main.js i assets/js/catalog.js.
 
+
+## Prikaz na telefonu i računaru
+
+Na telefonu srednje dugme u donjem meniju otvara sve stranice. Na stranicama sa otvorenim obrascem meni je ispod sadržaja kako ne bi prekrivao polja. Na računaru su sve stranice dostupne u zaglavlju.
+
+Za uvećanje fotografije na stranici Šlep služba dodirnite je ili pritisnite Enter. Fotografije možete listati prevlačenjem ili strelicama na tastaturi. Taster Escape zatvara prikaz.
+
+Naslovna fotografija šlep službe na početnoj stranici je img-04.webp. Pri zameni proverite kadar na oba ekrana. Video se ne pokreće automatski ako je uključeno smanjeno kretanje ili ako pregledač prijavi režim uštede podataka ili sporu 2G vezu.
+
+## Mistek Digital Web
+
+Kada sajt bude objavljen, u assets/js/main.js unesite punu adresu sa https:// između navodnika u redu const mistekURL = ''; i ponovo objavite izmenjeni fajl. Naziv u podnožju svih stranica tada postaje veza. Dok je adresa prazna, prikazuje se samo tekst.

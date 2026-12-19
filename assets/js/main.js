@@ -1,9 +1,12 @@
 'use strict';
 (() => {
   const $ = s => document.querySelector(s);
+  // Unesite punu HTTPS adresu kada sajt bude dostupan.
+  const mistekURL = '';
+  if (mistekURL.startsWith('https://')) $('#mistek').href = mistekURL;
   // Keep normal site URLs on the web and allow an offline review of the extracted folder.
   if (location.protocol === 'file:') {
-    const root = document.body.classList.contains('front') ? './' : '../';
+    const root = document.body.matches('.front, [class="404"]') ? './' : '../';
     for (const a of document.querySelectorAll('a[href^="/"]')) {
       const [,path,tail] = a.getAttribute('href').match(/^\/([^?#]*)(.*)$/);
       a.href = root+(path ? path+'/' : '')+'index.html'+tail;
@@ -27,43 +30,79 @@
   });
   matchMedia('(min-width:961px)').onchange = e => { if (e.matches) $('#pages').close(); };
 
+  // Preserve the small source images until a visitor opens the gallery.
+  const viewer = $('#photos');
+  if (viewer) {
+    const strip = viewer.querySelector('.photoStrip');
+    const pictures = [...document.querySelectorAll('.mosaic img')];
+    let current = 0;
+    const show = index => {
+      current = (index + pictures.length) % pictures.length;
+      strip.scrollLeft = strip.clientWidth * current;
+      viewer.querySelector('span').textContent = (current+1)+' / '+pictures.length;
+    };
+    pictures.forEach((picture,index) => {
+      const button = document.createElement('button');
+      button.setAttribute('aria-label','Uvećaj fotografiju – '+picture.alt);
+      picture.replaceWith(button);
+      button.append(picture);
+      button.onclick = () => {
+        if (!strip.children.length) for (const source of pictures) {
+          const image = source.cloneNode();
+          image.sizes = '100vw';
+          strip.append(image);
+        }
+        viewer.showModal();
+        show(index);
+      };
+    });
+    strip.onscroll = () => {
+      if (!strip.clientWidth) return;
+      current = Math.round(strip.scrollLeft / strip.clientWidth);
+      viewer.querySelector('span').textContent = (current+1)+' / '+pictures.length;
+    };
+    viewer.querySelectorAll('.photoButtons button').forEach((button,i) => {
+      button.onclick = () => show(current+(i?1:-1));
+    });
+    viewer.onkeydown = e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        show(current+(e.key === 'ArrowLeft'?-1:1));
+      }
+    };
+  }
   const video = $('video');
   if (video) {
-    const controls = $('.playback'), play = $('button.play'), full = $('button.full');
+    const motion = $('.motion');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const start = () => {
-      if (!video.src) video.src = video.dataset.src;
+    const connection = navigator.connection;
+    let pausedByVisitor = false;
+    const play = () => {
       video.muted = true;
-      video.play().catch(() => {});
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {}); // The poster remains if autoplay is blocked.
     };
-    controls.hidden = false;
-    play.onclick = () => video.paused ? start() : video.pause();
-    function update() {
-      controls.classList.toggle('playing', !video.paused);
-      play.setAttribute('aria-label', video.paused ? 'Pusti video' : 'Pauziraj video');
-    }
-    video.onplay = video.onpause = update;
-    video.ontimeupdate = () => {
-      $('.track span').style.transform = 'scaleX(' + (video.currentTime / video.duration || 0) + ')';
-      $('.time').textContent = '00:' + String(Math.floor(video.currentTime)).padStart(2,'0');
+    const sync = () => {
+      if (reduced.matches || connection?.saveData || /2g/.test(connection?.effectiveType || '')) {
+        video.pause();
+      } else if (!pausedByVisitor) play();
     };
+    video.onplaying = () => {
+      motion.hidden = false;
+      motion.textContent = 'Pauziraj video';
+    };
+    video.onpause = () => { motion.textContent = 'Nastavi video'; };
     video.onerror = () => {
-      controls.hidden = true;
-      video.hidden = true;
-      $('.film').style.background = 'center / cover url(/images/cover.webp)';
+      video.hidden = motion.hidden = true;
+      $('.film').style.backgroundImage = 'url(' + video.poster + ')';
     };
-    full.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
-    full.onclick = async () => {
-      if (!video.src) start();
-      try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else if (document.fullscreenEnabled) await $('.film').requestFullscreen();
-        else video.webkitEnterFullscreen();
-      } catch { full.hidden = true; }
+    motion.onclick = () => {
+      pausedByVisitor = !video.paused;
+      if (pausedByVisitor) video.pause();
+      else play();
     };
-    document.onfullscreenchange = () => full.setAttribute('aria-label', document.fullscreenElement ? 'Izađi iz celog ekrana' : 'Prikaži preko celog ekrana');
-    reduced.onchange = () => { if (reduced.matches) video.pause(); };
-    if (!reduced.matches && !navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType || '')) start();
+    reduced.onchange = sync;
+    sync();
   }
   if ($('.map')) $('.map').ontoggle = () => {
     const frame = $('.map iframe');
@@ -118,6 +157,18 @@
     const message = intro + '\n\n' + values().map(([label,value]) => label+': '+value).join('\n');
     window.open('https://wa.me/381621177829?text='+encodeURIComponent(message),'_blank','noopener');
   };
+  if (!buying) {
+    const composer = $('.composer');
+    composer.hidden = false;
+    composer.open = location.hash === '#poruka' || !!form.elements.tema.value || matchMedia('(min-width:961px)').matches;
+    document.querySelector('.switchArea a[href="#poruka"]').onclick = () => { composer.open = true; };
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#poruka') {
+        composer.open = true;
+        form.scrollIntoView();
+      }
+    });
+  }
   form.hidden = false;
   if (location.hash === '#' + form.id) form.scrollIntoView();
 })();
